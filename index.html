@@ -17,12 +17,11 @@
     .pill { border:1px solid var(--line); border-radius:999px; padding:7px 13px; color:var(--muted); font-size:.88rem; }
     h2 { font-size:1.15rem; margin:0 0 16px; }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
-    a.card, .pending { display:block; min-height:132px; padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg,#192331,var(--panel)); text-decoration:none; color:var(--text); transition:transform .18s,border-color .18s; }
+    a.card { display:block; min-height:132px; padding:20px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(145deg,#192331,var(--panel)); text-decoration:none; color:var(--text); transition:transform .18s,border-color .18s; }
     a.card:hover { transform:translateY(-3px); border-color:var(--accent); }
     .week { color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-    .card strong, .pending strong { display:block; margin:7px 0 5px; font-size:1.05rem; }
-    .card span:last-child, .pending span:last-child { color:var(--muted); font-size:.88rem; }
-    .pending { opacity:.68; border-style:dashed; }
+    .card strong { display:block; margin:7px 0 5px; font-size:1.05rem; }
+    .card span:last-child { color:var(--muted); font-size:.88rem; }
     footer { margin-top:46px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
     footer a { color:var(--accent); }
   </style>
@@ -34,7 +33,7 @@
     <p class="intro">A collection of weekly experiments, interactive sketches, and projects exploring code as a creative medium. Select a week to open its work.</p>
     <div class="meta"><span class="pill">p5.js</span><span class="pill">Weekly assignments</span><span class="pill">Interactive experiments</span></div>
     <section aria-labelledby="weeks-heading">
-      <h2 id="weeks-heading">Coursework · Weeks 1–12</h2>
+      <h2 id="weeks-heading">Coursework · Weeks 1–13</h2>
       <div class="grid">
         <a class="card" href="week1/index.html"><span class="week">Week 01</span><strong>Getting Started</strong><span>Open weekly sketch</span></a>
         <a class="card" href="week2/index.html"><span class="week">Week 02</span><strong>Shapes &amp; Composition</strong><span>Open weekly sketch</span></a>
@@ -47,7 +46,8 @@
         <a class="card" href="week9/index.html"><span class="week">Week 09</span><strong>Audioreactive Garden</strong><span>Open interactive project</span></a>
         <a class="card" href="week10/index.html"><span class="week">Week 10</span><strong>Gesture as an Interface</strong><span>Open interactive project</span></a>
         <a class="card" href="week11/index.html"><span class="week">Week 11</span><strong>NYC Subway Data Portrait</strong><span>Open project</span></a>
-        <div class="pending"><span class="week">Week 12</span><strong>Coming soon</strong><span>Assignment page not yet present in the repository</span></div>
+        <a class="card" href="week12/index.html"><span class="week">Week 12</span><strong>The Rhythm of the Subway</strong><span>Weekday and weekend data visualization</span></a>
+        <a class="card" href="week13/index.html"><span class="week">Week 13</span><strong>Movement as Data</strong><span>Pose classification and creative response</span></a>
       </div>
     </section>
     <footer>Created for Creative Coding · Fall 2026<br><a href="https://github.com/ah8178/creative-coding">View source code on GitHub</a></footer>
