@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 12 — The Rhythm of the Subway</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../index.html">← Back to course portfolio</a>
+    <p class="eyebrow">Creative Coding · Week 12</p>
+    <h1>The Rhythm of the Subway</h1>
+    <p class="intro">A data portrait of New York City's subway system. Compare the average hourly ridership pattern on weekdays and weekends using public MTA data.</p>
+    <div class="status" id="status" role="status">Loading the latest 30 days of MTA data…</div>
+    <div id="canvas-holder"></div>
+    <section class="notes">
+      <h2>What am I looking at?</h2>
+      <p>Each line represents average ridership by hour across the dates returned for the selected 30-day window. Weekdays and weekends are separated to make their daily rhythms easier to compare.</p>
+      <h2>Question</h2>
+      <p>How does the rhythm of New York City's subway system change between weekdays and weekends?</p>
+      <h2>What the data cannot show</h2>
+      <p>Ridership totals describe recorded passenger activity, not the reasons behind each journey or the experience of individual riders. The data does not directly describe accessibility, crowding, safety, waiting time, or the personal stories behind a trip.</p>
+      <p class="source">Source: <a href="https://data.ny.gov/Transportation/MTA-Subway-Hourly-Ridership-2020-Present/wujg-7c2s" target="_blank" rel="noreferrer">MTA Subway Hourly Ridership (2020–present), NY Open Data</a>.</p>
+    </section>
+  </main>
+  <script src="sketch.js"></script>
+</body>
+</html>
