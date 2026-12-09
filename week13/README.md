@@ -8,7 +8,7 @@ This project explores how a machine-learning model interprets human movement. A 
 - **Arms Raised:** expanding concentric circles.
 
 ## Train and connect your model
-1. Open [Google Teachable Machine](https://teachablemachine.withgoogle.com/).
+1. Open your pose-model training tool and create a Pose Project.
 2. Choose **Pose Project**.
 3. Create three classes with these exact names: `Standing`, `Squatting`, and `Arms Raised`.
 4. Capture a large dataset for each class. Include examples from several different people, not only yourself, and vary distance, lighting, clothing, body shape, and camera framing. Ask participants for permission before recording them.
@@ -26,9 +26,7 @@ The page expects the standard Teachable Machine Pose model URL, which contains `
 - What information about the body is lost when movement is converted into a class label?
 
 ## Tools
-- [Google Teachable Machine](https://teachablemachine.withgoogle.com/)
-- [Teachable Machine community examples](https://github.com/googlecreativelab/teachablemachine-community)
-- [p5.js](https://p5js.org/)
+- p5.js
 
 ## Important limitation
 The interaction depends on a student-trained model and browser camera permission. Classification accuracy depends on the examples used during training. The visual output is an interpretation of the model's label, not a complete understanding of a person's movement.
