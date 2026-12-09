@@ -11,7 +11,7 @@ This project explores how a machine-learning model interprets human movement. A 
 1. Open [Google Teachable Machine](https://teachablemachine.withgoogle.com/).
 2. Choose **Pose Project**.
 3. Create three classes with these exact names: `Standing`, `Squatting`, and `Arms Raised`.
-4. Capture a range of examples for each class. Include changes in distance, lighting, clothing, and camera framing.
+4. Capture a large dataset for each class. Include examples from several different people, not only yourself, and vary distance, lighting, clothing, body shape, and camera framing. Ask participants for permission before recording them.
 5. Train the model and test it with examples that were not used during training.
 6. Choose **Export Model**, upload/share the model, and copy the shareable model URL.
 7. Open the Week 13 page, paste the URL into the model field, and select **Load model**.
