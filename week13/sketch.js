@@ -48,9 +48,9 @@ async function classifyPose() {
   busy = true;
   try {
     webcam.update();
-    const frame = await webcam.getImageData();
-    const pose = frame.pose;
-    const predictions = await tmModel.predict(frame.posenetOutput);
+    const estimation = await tmModel.estimatePose(webcam.canvas);
+    const pose = estimation.pose;
+    const predictions = await tmModel.predict(estimation.posenetOutput);
     predictions.sort((a, b) => b.probability - a.probability);
     if (predictions.length) {
       posePrediction = predictions[0].className;
