@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 13 — Movement as Data</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/pose@0.8/dist/teachablemachine-pose.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js"></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="../index.html">← Back to course portfolio</a>
+    <p class="eyebrow">Creative Coding · Week 13</p>
+    <h1>Movement as Data</h1>
+    <p class="intro">A pose-classification experiment exploring how a body can become input for a creative system. Train a model in Teachable Machine, paste its model URL below, and test the interaction.</p>
+    <section class="setup">
+      <label for="model-url">Your Teachable Machine Pose model URL</label>
+      <div class="controls">
+        <input id="model-url" type="url" placeholder="https://teachablemachine.withgoogle.com/models/XXXXXXXXX/" autocomplete="url">
+        <button id="load-model">Load model</button>
+      </div>
+      <p class="hint">The model URL is created when you train and export your own Pose Project. It is not pre-filled because each student's trained model is unique.</p>
+      <p id="status" role="status">Add your trained model URL to begin.</p>
+    </section>
+    <div id="canvas-holder"></div>
+    <section class="notes">
+      <h2>Concept</h2>
+      <p>My project treats movement as a language that a computer attempts to interpret. Three body poses are translated into three visual behaviors: standing creates upright lines, squatting compresses circles, and raising both arms expands a field of shapes. The sketch makes the model's classification visible so that the relationship between body, data, and visual output can be observed.</p>
+      <h2>Training plan</h2>
+      <ol>
+        <li>Create a Pose Project in Google Teachable Machine.</li>
+        <li>Make three classes: Standing, Squatting, and Arms Raised.</li>
+        <li>Record varied examples for each class, including small changes in distance, clothing, and lighting.</li>
+        <li>Train the model, test it with new examples, and export it using the shareable model link.</li>
+        <li>Paste the model URL above and test the sketch.</li>
+      </ol>
+      <h2>Reflection questions</h2>
+      <p>Which poses were easiest for the model to recognize? When did it confuse one pose with another? How did camera angle, lighting, or distance affect the result? What parts of a person's movement are simplified or lost when the body becomes classified data?</p>
+      <p class="source">Model training: <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noreferrer">Google Teachable Machine</a>. Pose classification library: <a href="https://github.com/googlecreativelab/teachablemachine-community" target="_blank" rel="noreferrer">Teachable Machine community examples</a>.</p>
+    </section>
+  </main>
+  <script src="sketch.js"></script>
+</body>
+</html>
