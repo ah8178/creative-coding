@@ -58,7 +58,7 @@ h1 span{color:transparent;-webkit-text-stroke:1px #b9a0ff}
 <script>
 // Sound in Motion: microphone audio is analysed locally with the Web Audio API.
 const canvas=document.getElementById('art'),ctx=canvas.getContext('2d');
-const startBtn=document.getElementById('start'),stopBtn=document.getElementById('stop'),modeSelect=document.getElementById('mode'),themeSelect=document.getElementById('theme'),sensitivity=document.getElementById('sensitivity');
+const startBtn=document.getElementById('start'),stopBtn=document.getElementById('stop'),modeSelect=document.getElementById('mode'),sensitivity=document.getElementById('sensitivity');
 const liveDot=document.getElementById('live-dot'),liveLabel=document.getElementById('live-label'),meter=document.getElementById('meter'),intro=document.getElementById('intro');
 let audioContext=null,analyser=null,micStream=null,source=null,frequencyData=null,timeData=null,active=false;
 let level=0,peak=0,bass=0,mid=0,treble=0,previousLevel=0,beat=0,frame=0,particles=[];
@@ -97,7 +97,7 @@ function analyse(){
  const transient=Math.max(0,level-previousLevel);if(transient>.055)beat=Math.min(1,beat+transient*5);beat*=.91;previousLevel=level;
  for(let i=0;i<8;i++){const el=meter.children[i];el.style.height=(4+Math.max(0,level*110*(.35+i*.12)))+'px';}
 }
-function colour(index,alpha=1){const palette=themes[themeSelect.value],h=palette[index%palette.length];return 'hsla('+h+',100%, '+(58+level*16)+'%, '+alpha+')';}
+function colour(index,alpha=1){const palette=themes.neon,h=palette[index%palette.length];return 'hsla('+h+',100%, '+(58+level*16)+'%, '+alpha+')';}
 function glow(x,y,r,hue,alpha){ctx.save();ctx.shadowBlur=r*1.5;ctx.shadowColor='hsla('+hue+',100%,65%,'+alpha+')';ctx.fillStyle='hsla('+hue+',100%,65%,'+alpha+')';ctx.beginPath();ctx.arc(x,y,Math.max(.5,r),0,Math.PI*2);ctx.fill();ctx.restore();}
 function drawWaves(){
  const cx=W/2,cy=H/2,energy=level*Number(sensitivity.value);
@@ -115,14 +115,14 @@ function drawParticles(){
   p.vx+=(Math.sin(p.phase+frame*.012)*.018+dx/d*(bass-.2)*.035)*force;p.vy+=(Math.cos(p.phase+frame*.01)*.018+dy/d*(mid-.2)*.035)*force;
   p.vx*=.992;p.vy*=.992;p.x+=p.vx*(1+level*5);p.y+=p.vy*(1+level*5);
   if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
-  const hue=themes[themeSelect.value][i%5];glow(p.x,p.y,p.r+level*2,hue,.45+level*.4);
+  const hue=themes.neon[i%5];glow(p.x,p.y,p.r+level*2,hue,.45+level*.4);
   for(let j=i+1;j<Math.min(i+7,particles.length);j++){const q=particles[j],dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<75+level*80){ctx.strokeStyle='hsla('+hue+',100%,70%,'+(1-dist/(100+level*80))*.22+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
  }
- if(beat>.25){for(let i=0;i<24;i++){const a=Math.random()*Math.PI*2,r=Math.random()*beat*130;glow(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1+Math.random()*2, themes[themeSelect.value][i%5],beat*.7);}}
+ if(beat>.25){for(let i=0;i<24;i++){const a=Math.random()*Math.PI*2,r=Math.random()*beat*130;glow(cx+Math.cos(a)*r,cy+Math.sin(a)*r,1+Math.random()*2, themes.neon[i%5],beat*.7);}}
 }
 function drawFluid(){
  const cx=W/2,cy=H/2,base=Math.min(W,H)*(.16+level*.13);
- for(let layer=0;layer<8;layer++){ctx.beginPath();const hue=themes[themeSelect.value][layer%5];ctx.strokeStyle='hsla('+hue+',100%,68%,'+(.18+level*.18)+')';ctx.lineWidth=1.5+level*2;
+ for(let layer=0;layer<8;layer++){ctx.beginPath();const hue=themes.neon[layer%5];ctx.strokeStyle='hsla('+hue+',100%,68%,'+(.18+level*.18)+')';ctx.lineWidth=1.5+level*2;
   for(let i=0;i<=360;i++){const a=i*Math.PI/180;const n=Math.sin(a*3+frame*.013+layer)*(.12+bass*.35)+Math.cos(a*7-frame*.009+layer*.8)*(.05+treble*.16)+Math.sin(a*11+frame*.02)*mid*.08;const r=base*(1+layer*.19)*(1+n)+beat*24;const x=cx+Math.cos(a+frame*.001*layer)*r*1.3,y=cy+Math.sin(a+frame*.001*layer)*r*.78;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
   ctx.closePath();ctx.shadowBlur=25;ctx.shadowColor='hsla('+hue+',100%,60%,.5)';ctx.stroke();ctx.shadowBlur=0;
  }
@@ -133,12 +133,12 @@ function drawGeometry(){
  for(let k=0;k<7;k++){const sides=3+k,rad=scale*(.65+k*.24)+beat*28;ctx.beginPath();ctx.strokeStyle=colour(k,.22+level*.3);ctx.lineWidth=1+k*.22;
   for(let i=0;i<=sides;i++){const a=i/sides*Math.PI*2+spin*(k%2?1:-1);const wobble=1+Math.sin(a*3+frame*.02)*treble*.13;const x=cx+Math.cos(a)*rad*wobble,y=cy+Math.sin(a)*rad*wobble;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.stroke();
  }
- for(let i=0;i<64;i++){const a=i/64*Math.PI*2+spin*2,r=scale*(1.7+bass*1.8)+Math.sin(frame*.02+i)*mid*40;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;glow(x,y,1.5+treble*4,themes[themeSelect.value][i%5],.6);}
+ for(let i=0;i<64;i++){const a=i/64*Math.PI*2+spin*2,r=scale*(1.7+bass*1.8)+Math.sin(frame*.02+i)*mid*40;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;glow(x,y,1.5+treble*4,themes.neon[i%5],.6);}
 }
 function drawSpectrum(){
  if(!frequencyData)return;
  const count=100,gap=3,bw=(W*.82)/count,left=W*.09,base=H*.76,available=H*.48;
- for(let i=0;i<count;i++){const bin=Math.floor(Math.pow(i/count,2.1)*frequencyData.length),v=frequencyData[bin]/255,h=Math.max(2,v*available*Number(sensitivity.value));const hue=themes[themeSelect.value][Math.min(4,Math.floor(i/count*5))];ctx.fillStyle='hsla('+hue+',100%,65%,'+(.25+v*.75)+')';ctx.shadowBlur=12*v;ctx.shadowColor='hsla('+hue+',100%,65%,.8)';ctx.fillRect(left+i*bw,base-h,Math.max(1,bw-gap),h);ctx.shadowBlur=0;}
+ for(let i=0;i<count;i++){const bin=Math.floor(Math.pow(i/count,2.1)*frequencyData.length),v=frequencyData[bin]/255,h=Math.max(2,v*available*Number(sensitivity.value));const hue=themes.neon[Math.min(4,Math.floor(i/count*5))];ctx.fillStyle='hsla('+hue+',100%,65%,'+(.25+v*.75)+')';ctx.shadowBlur=12*v;ctx.shadowColor='hsla('+hue+',100%,65%,.8)';ctx.fillRect(left+i*bw,base-h,Math.max(1,bw-gap),h);ctx.shadowBlur=0;}
  const labels=[['BASS',.08],['MID',.46],['TREBLE',.84]];ctx.font='10px system-ui';ctx.fillStyle='#aab3cb';for(const [txt,x] of labels)ctx.fillText(txt,W*x,base+24);
 }
 function draw(){
