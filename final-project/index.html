@@ -47,7 +47,7 @@ h1 span{color:transparent;-webkit-text-stroke:1px #b9a0ff}
 <div class="bottom">
 <div class="panel controls">
 <button class="primary" id="start">START EXPERIENCE</button><button id="stop" disabled>STOP AUDIO</button>
-<label>MODE <select id="mode"><option value="waves">Sound waves</option><option value="particles">Particle field</option><option value="fluid">Fluid forms</option><option value="geometry">Geometry</option><option value="spectrum">Frequency spectrum</option></select></label>
+<label>MODE <select id="mode"><option value="waves">Sound waves</option><option value="geometry">Geometric animation</option></select></label>
 <label>SENSITIVITY <input id="sensitivity" type="range" min=".5" max="3" value="1.5" step=".1"><span id="sensitivity-value">1.5×</span></label>
 </div>
 <div class="right-tools panel">
@@ -146,7 +146,7 @@ function draw(){
  frame++;analyse();ctx.clearRect(0,0,W,H);
  // Persistent translucent fill creates soft trails rather than hard frame cuts.
  ctx.fillStyle='rgba(5,7,17,'+(modeSelect.value==='spectrum'?.32:.16)+')';ctx.fillRect(0,0,W,H);
- const mode=modeSelect.value;if(mode==='waves')drawWaves();else if(mode==='particles')drawParticles();else if(mode==='fluid')drawFluid();else if(mode==='geometry')drawGeometry();else drawSpectrum();
+ const mode=modeSelect.value;if(mode==='waves')drawWaves();else drawGeometry();
  if(!active){const cx=W/2,cy=H/2;for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(cx,cy,45+i*35+Math.sin(frame*.01+i)*7,0,Math.PI*2);ctx.strokeStyle='rgba(137,112,255,'+(0.08-i*.012)+')';ctx.lineWidth=1;ctx.stroke();}}
  requestAnimationFrame(draw);
 }
